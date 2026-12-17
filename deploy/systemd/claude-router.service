@@ -1,0 +1,14 @@
+[Unit]
+Description=claude-router: one Claude Code endpoint for many model providers
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/claude-router
+EnvironmentFile=%h/claude-router/.env
+ExecStart=%h/.bun/bin/bun run src/main.ts
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=LiteLLM sidecar for claude-router
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/claude-router
+EnvironmentFile=%h/claude-router/.env
+Environment=LITELLM_TELEMETRY=False
+Environment=LITELLM_LOG=WARNING
+ExecStart=/bin/bash -c 'LITELLM_MASTER_KEY="$LITELLM_API_KEY" exec %h/.local/bin/litellm --config %h/claude-router/deploy/litellm/config.yaml --host 127.0.0.1 --port 47822'
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
